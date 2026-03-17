@@ -8,6 +8,11 @@ public class Leitor
     public List<Livro> LivrosLeitor = new List<Livro>();
 
     //construtor
+    public Leitor()
+    {
+        
+        
+    }
     public Leitor(string nome, byte idade)
     {
         Nome = nome;
