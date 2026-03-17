@@ -64,14 +64,27 @@ internal class Program
             switch (opcao)
             {
                 case "1":
-                    Leitores.Add(CadastroLeitor(Leitores));    
+                    Leitor novoLeitor = Leitor.CadastroLeitor(Leitores);
+                    Leitores.Add(novoLeitor);
                     break;
+                    
                 case "2":
-                    ListarLeitores(Leitores);
+                    Leitor.ListarLeitores(Leitores);
                     Console.ReadLine();
                     break;
+                    
                 case "3":
-                Leitores = AlterarLeitorCadastro(Leitores);
+                    List<Leitor> novosLeitores = Leitor.AlterarLeitorCadastro(Leitores);
+                    Leitores = novosLeitores;
+                    break;
+                    
+                case "4":
+                    List<Leitor> removidoLeitor = Leitor.RemoverLeitor(Leitores);
+                    Leitores = removidoLeitor;
+                    break;
+
+                case "0":
+                    Console.WriteLine("Saindo do sistema");
                     break;
             }
         }
@@ -80,66 +93,4 @@ internal class Program
     {
         _ = new Program();
     }
-    public Leitor CadastroLeitor(List<Leitor> leitores)
-    {
-        while (true)
-        {
-        System.Console.Write("Digite o NOME do Leitor: ");
-        string nome = Console.ReadLine();
-
-        System.Console.Write("Digite a IDADE do Leitor: ");
-        byte idade = Convert.ToByte(Console.ReadLine());
-
-        System.Console.Write("Digite o CPF do Leitor: ");
-        string cpf = Console.ReadLine();
-
-            if (leitores.Exists(l => l.Cpf == cpf))
-            {
-                System.Console.WriteLine("O CPF ja esta cadastrado!");
-                continue;
-            }
-        Leitor leitor = new Leitor(nome,idade,cpf);
-        return leitor;
-        }
-        
-    }
-    public void ListarLeitores(List<Leitor> leitores)
-    {
-        foreach(Leitor l in leitores)
-        {
-            System.Console.WriteLine($"NOME: {l.Nome}, IDADE: {l.Idade}, CPF: {l.Cpf}");
-        }
-    }
-
-    public List<Leitor> AlterarLeitorCadastro(List<Leitor> leitores)
-    {
-        System.Console.Write("Digite o CPF que deseja alterar o cadastro: ");
-        string cpf = Console.ReadLine();
-
-        int i;
-
-        for(i = 0 ; i < leitores.Count; i++)
-        {
-            if (leitores[i].Cpf == cpf)
-             {
-                Console.WriteLine("Encontrei o leitor com o CPF!");
-                break;
-             }
-        }
-        System.Console.WriteLine($"Altera o NOME do leitor: {leitores[i].Nome}");
-        System.Console.Write("Novo nome: ");
-        string novoNome = Console.ReadLine();
-
-        System.Console.WriteLine($"Altera a IDADE do leitor: {leitores[i].Idade}");
-        System.Console.Write("Nova idade: ");
-        byte novaIdade = Convert.ToByte(Console.ReadLine());
-
-        Leitor novoLeitor = new Leitor(novoNome,novaIdade, cpf);
-
-        leitores[i] = novoLeitor;
-
-        return leitores;
-    }
-
-
 }

@@ -9,6 +9,7 @@ public class Livro
     public int AnoPublicacao;
     public string TipoDaCapa = "";
     public int NumeroDePaginas;
+    public Leitor Leitor;
 
     //construtor
     public Livro(string titulo = "", string subTitulo = "", string escritor = "", 
