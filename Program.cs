@@ -59,10 +59,43 @@ internal class Program
 
             string opcao = Console.ReadLine();
             Console.WriteLine(); 
+
+            switch (opcao)
+            {
+                case "1":
+                    Leitores.Add(CadastroLeitor());    
+                    break;
+                case "2":
+                    ListarLeitores(Leitores);
+                    Console.ReadLine();
+                    break;
+            }
         }
     }
     private static void Main(string[] args)
     {
         _ = new Program();
+    }
+    public Leitor CadastroLeitor()
+    {
+        System.Console.Write("Digite o NOME do Leitor: ");
+        string nome = Console.ReadLine();
+
+        System.Console.Write("Digite a IDADE do Leitor: ");
+        byte idade = Convert.ToByte(Console.ReadLine());
+
+        System.Console.Write("Digite o CPF do Leitor: ");
+        string cpf = Console.ReadLine();
+
+        Leitor leitor = new Leitor(nome, idade, cpf);
+
+        return leitor;
+    }
+    public void ListarLeitores(List<Leitor> leitores)
+    {
+        foreach(Leitor l in leitores)
+        {
+            System.Console.WriteLine($"NOME: {l.Nome}, IDADE: {l.Idade}, CPF: {l.Cpf}");
+        }
     }
 }
