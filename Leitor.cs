@@ -27,7 +27,10 @@ public class Leitor
         Idade = idade;
         Cpf = cpf;
     }
+    
 
+
+    
     public void AdicionarLivro(Livro livro)
     {
         this.LivrosLeitor.Add(livro);
@@ -35,8 +38,34 @@ public class Leitor
 
     public static void IncluirLivroLeitor(List<Leitor> leitores)
     {
+        Console.Clear();
+        ListarLivrosELeitores(leitores);
         
+        System.Console.Write("Digite o cpf do Leitor para incluir o LIVRO: ");
+        string cpf = Console.ReadLine();
+
+        Leitor nomeIncluirLivro = null;
+
+        foreach (Leitor leitor in leitores)
+        {
+            if (leitor.Cpf == cpf)
+            {
+                nomeIncluirLivro = leitor;
+            }
+        }
+        System.Console.Write("Digite o TITULO do livro para ADICIONAR: ");
+        string tituloLivroAdicionado = Console.ReadLine();
+
+        Livro livroAdiconado = new Livro(tituloLivroAdicionado);
+
+        nomeIncluirLivro.AdicionarLivro(livroAdiconado);
+
+        System.Console.WriteLine($"O leitor {nomeIncluirLivro.Nome} teve o livro: {tituloLivroAdicionado} adiconado!");
+        Console.ReadLine();         
     }
+
+
+
     public void RemoverLivro(Livro livro)
     {
         this.LivrosLeitor.Remove(livro);
@@ -49,13 +78,14 @@ public class Leitor
         System.Console.Write("Digite o cpf do Leitor para remover o LIVRO: ");
         string cpf = Console.ReadLine();
 
-        Leitor nomeRemoverLivro = null;
+        Leitor nomeRemoverLivro = null; //leitor que vai da
+        //leitor que vai receber
 
         foreach (Leitor leitor in leitores)
         {
             if (leitor.Cpf == cpf)
             {
-                nomeRemoverLivro = leitor;
+                nomeRemoverLivro = leitor; //livro
             }
         }
         Livro livroRemover = new Livro();
@@ -78,12 +108,60 @@ public class Leitor
         Console.ReadLine();
     }
 
-    public void DoarLivro(Livro livroDoado, Leitor leitorDestino)
+
+
+    public static void DoarLivro(Livro livroDoado, Leitor leitorDoador, Leitor leitorRecebedor)
     {
-        leitorDestino.LivrosLeitor.Add(livroDoado);
-        this.LivrosLeitor.Remove(livroDoado);
+        leitorDoador.LivrosLeitor.Remove(livroDoado); 
+        leitorRecebedor.LivrosLeitor.Add(livroDoado); 
     }
 
+    public static void DoarLivroLeitor(List<Leitor> leitores)
+    {
+        Console.Clear();
+        ListarLivrosELeitores(leitores);
+        
+        System.Console.Write("Digite o cpf do Leitor que vai DOAR o LIVRO: ");
+        string cpfDoador = Console.ReadLine(); // armazena o CPF que vai doar o livro
+
+        Leitor leitorDoador = null; //leitor que vai da (la ele)
+
+        foreach (Leitor leitor in leitores)
+        {
+            if (leitor.Cpf == cpfDoador)
+            {
+                leitorDoador = leitor; // armazena que vai doar o livro
+            }
+        }
+        Livro LivroDoado = new Livro();
+        
+        System.Console.Write("Digite o titulo do LIVRO a ser DOADO: ");
+        string tituloLivroRemovido = Console.ReadLine(); //pega o nome do livro doado
+
+        foreach (Livro livro in leitorDoador.LivrosLeitor)
+        {
+            if(livro.Titulo == tituloLivroRemovido)
+            {
+                LivroDoado = livro; // salva o livro a ser doado
+                break;
+            }
+        }
+        System.Console.Write("Digite o cpf do leitor que vai receber o LIVRO: ");
+        string LeitorRecebedor = Console.ReadLine(); //pega o CPF do recebedor do livro
+
+         Leitor leitorRecebedor = null;
+
+        foreach (Leitor leitor in leitores)
+        {
+            if (leitor.Cpf == LeitorRecebedor)
+            {
+                leitorRecebedor = leitor; // armazena que vai receber o livro
+            }
+        }
+        DoarLivro(LivroDoado, leitorDoador ,leitorRecebedor);
+    }
+
+    
     public static Leitor CadastroLeitor(List<Leitor> leitores)
     {
         while (true)

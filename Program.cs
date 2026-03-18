@@ -47,10 +47,10 @@ internal class Program
             Console.WriteLine(" 2 - Listar todos os Leitores (CRUD)"); //feito 
             Console.WriteLine(" 3 - Editar dados de um Leitor (CRUD)"); //feito 
             Console.WriteLine(" 4 - Excluir um Leitor (CRUD)"); //feito 
-            Console.WriteLine(" 5 - Incluir um livro para um Leitor");
-            Console.WriteLine(" 6 - Editar um livro específico do Leitor"); // chatgpt fds
+            Console.WriteLine(" 5 - Incluir um livro para um Leitor"); //feito
+            Console.WriteLine(" 6 - Editar um livro específico do Leitor");
             Console.WriteLine(" 7 - Remover um livro de um Leitor (ex: perdido)"); //feito
-            Console.WriteLine(" 8 - Doar um livro para outro Leitor");
+            Console.WriteLine(" 8 - Doar um livro para outro Leitor"); //feito
             Console.WriteLine(" 9 - Listar TODOS os Leitores e seus respectivos livros"); //feito 
             Console.WriteLine("10 - Listar um Leitor ESPECÍFICO e seus livros"); //feito 
             Console.WriteLine("11 - Pesquisar por um livro específico e mostrar o Leitor");//feito
@@ -66,29 +66,28 @@ internal class Program
                 case "1":
                     Leitor novoLeitor = Leitor.CadastroLeitor(Leitores);
                     Leitores.Add(novoLeitor);
-                    break;
-                    
+                    break;               
                 case "2":
                     Leitor.ListarLeitores(Leitores);
                     Console.ReadLine();
                     break;
-                    
                 case "3":
                     List<Leitor> novosLeitores = Leitor.AlterarLeitorCadastro(Leitores);
                     Leitores = novosLeitores;
                     break;
-                    
                 case "4":
                     List<Leitor> removidoLeitor = Leitor.RemoverLeitor(Leitores);
                     Leitores = removidoLeitor;
                     break;
                 case "5":
-                Livro livroNovo = CriarNovoLivro();
-                // preciso pegar o leitor especifico para mandar o livro 
-                break;
+                    Leitor.IncluirLivroLeitor(Leitores);
+                    break;
                 case "7":
                     Leitor.RemoverLivroLeitor(Leitores);
-                    break;            
+                    break;       
+                case "8":
+                    Leitor.DoarLivroLeitor(Leitores);    
+                    break; 
                 case "9":
                     Leitor.ListarLivrosELeitores(Leitores);
                     Console.ReadLine();
