@@ -48,8 +48,8 @@ internal class Program
             Console.WriteLine(" 3 - Editar dados de um Leitor (CRUD)"); //feito 
             Console.WriteLine(" 4 - Excluir um Leitor (CRUD)"); //feito 
             Console.WriteLine(" 5 - Incluir um livro para um Leitor");
-            Console.WriteLine(" 6 - Editar um livro específico do Leitor");
-            Console.WriteLine(" 7 - Remover um livro de um Leitor (ex: perdido)");
+            Console.WriteLine(" 6 - Editar um livro específico do Leitor"); // chatgpt fds
+            Console.WriteLine(" 7 - Remover um livro de um Leitor (ex: perdido)"); //feito
             Console.WriteLine(" 8 - Doar um livro para outro Leitor");
             Console.WriteLine(" 9 - Listar TODOS os Leitores e seus respectivos livros"); //feito 
             Console.WriteLine("10 - Listar um Leitor ESPECÍFICO e seus livros"); //feito 
@@ -86,7 +86,9 @@ internal class Program
                 Livro livroNovo = CriarNovoLivro();
                 // preciso pegar o leitor especifico para mandar o livro 
                 break;
-                    
+                case "7":
+                    Leitor.RemoverLivroLeitor(Leitores);
+                    break;            
                 case "9":
                     Leitor.ListarLivrosELeitores(Leitores);
                     Console.ReadLine();

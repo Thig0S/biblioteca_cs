@@ -32,10 +32,52 @@ public class Leitor
     {
         this.LivrosLeitor.Add(livro);
     }
+
+    public static void IncluirLivroLeitor(List<Leitor> leitores)
+    {
+        
+    }
     public void RemoverLivro(Livro livro)
     {
         this.LivrosLeitor.Remove(livro);
     }
+    public static void RemoverLivroLeitor(List<Leitor> leitores)
+    {
+        Console.Clear();
+        ListarLivrosELeitores(leitores);
+        
+        System.Console.Write("Digite o cpf do Leitor para remover o LIVRO: ");
+        string cpf = Console.ReadLine();
+
+        Leitor nomeRemoverLivro = null;
+
+        foreach (Leitor leitor in leitores)
+        {
+            if (leitor.Cpf == cpf)
+            {
+                nomeRemoverLivro = leitor;
+            }
+        }
+        Livro livroRemover = new Livro();
+        
+        System.Console.Write("Digite o TITULO do livro para remover: ");
+        string tituloLivroRemovido = Console.ReadLine();
+
+        foreach (Livro livro in nomeRemoverLivro.LivrosLeitor)
+        {
+            if(livro.Titulo == tituloLivroRemovido)
+            {
+                livroRemover = livro;
+                break;
+            }
+        }
+
+        nomeRemoverLivro.RemoverLivro(livroRemover);
+
+        System.Console.WriteLine($"O leitor {nomeRemoverLivro.Nome} teve o livro: {tituloLivroRemovido} removido!");
+        Console.ReadLine();
+    }
+
     public void DoarLivro(Livro livroDoado, Leitor leitorDestino)
     {
         leitorDestino.LivrosLeitor.Add(livroDoado);
