@@ -82,6 +82,9 @@ internal class Program
                 case "5":
                     Leitor.IncluirLivroLeitor(Leitores);
                     break;
+                case "6":
+                    Leitor.EditarLivroDeLeitor(Leitores);
+                    break;
                 case "7":
                     Leitor.RemoverLivroLeitor(Leitores);
                     break;       

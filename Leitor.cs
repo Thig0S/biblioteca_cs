@@ -28,8 +28,73 @@ public class Leitor
         Cpf = cpf;
     }
     
+    public static void EditarLivroDeLeitor(List<Leitor> leitores)
+{
+    Console.Clear();
+    ListarLivrosELeitores(leitores);
+    Console.Write("Digite o CPF do leitor: ");
+    string cpf = Console.ReadLine();
 
+    Leitor leitor = null;
 
+    foreach (Leitor l in leitores)
+    {
+        if (l.Cpf == cpf)
+        {
+            leitor = l;
+            break;
+        }
+    }
+
+    Console.WriteLine("\nLivros do leitor:");
+    foreach (Livro l in leitor.LivrosLeitor)
+    {
+        Console.WriteLine($"- {l.Titulo}");
+    }
+
+    Console.Write("\nDigite o título do livro que deseja editar: ");
+    string titulo = Console.ReadLine();
+
+    Livro livro = null;
+
+    foreach (Livro l in leitor.LivrosLeitor)
+    {
+        if (l.Titulo == titulo)
+        {
+            livro = l;
+            break;
+        }
+    }
+
+    Console.Clear();
+    Console.WriteLine("EDITANDO LIVRO\n");
+
+    Console.Write("Novo título: ");
+    livro.Titulo = Console.ReadLine();
+
+    Console.Write("Novo subtítulo: ");
+    livro.SubTitulo = Console.ReadLine();
+
+    Console.Write("Novo escritor: ");
+    livro.Escritor = Console.ReadLine();
+
+    Console.Write("Nova editora: ");
+    livro.Editora = Console.ReadLine();
+
+    Console.Write("Novo gênero: ");
+    livro.Genero = Console.ReadLine();
+
+    Console.Write("Novo ano de publicação: ");
+    livro.AnoPublicacao = int.Parse(Console.ReadLine());
+
+    Console.Write("Novo tipo da capa: ");
+    livro.TipoDaCapa = Console.ReadLine();
+
+    Console.Write("Novo número de páginas: ");
+    livro.NumeroDePaginas = int.Parse(Console.ReadLine());
+
+    Console.WriteLine("\nLivro editado com sucesso!");
+}
     
     public void AdicionarLivro(Livro livro)
     {
@@ -63,8 +128,6 @@ public class Leitor
         System.Console.WriteLine($"O leitor {nomeIncluirLivro.Nome} teve o livro: {tituloLivroAdicionado} adiconado!");
         Console.ReadLine();         
     }
-
-
 
     public void RemoverLivro(Livro livro)
     {
@@ -107,8 +170,6 @@ public class Leitor
         System.Console.WriteLine($"O leitor {nomeRemoverLivro.Nome} teve o livro: {tituloLivroRemovido} removido!");
         Console.ReadLine();
     }
-
-
 
     public static void DoarLivro(Livro livroDoado, Leitor leitorDoador, Leitor leitorRecebedor)
     {
@@ -160,8 +221,7 @@ public class Leitor
         }
         DoarLivro(LivroDoado, leitorDoador ,leitorRecebedor);
     }
-
-    
+  
     public static Leitor CadastroLeitor(List<Leitor> leitores)
     {
         while (true)
@@ -296,7 +356,6 @@ public class Leitor
         }
         Console.ReadLine();
     }
-
     public static void MostarLivros(List<Leitor> leitores)
     {
        
@@ -308,7 +367,6 @@ public class Leitor
             }
         }
     }
-
     public static void PesquisaLivroAchaLeitor(List<Leitor> leitores)
     {
         MostarLivros(leitores);
