@@ -5,8 +5,8 @@ internal class Program
     Program()
     {
         // cria leitores
-        Leitor leitor1 = new Leitor("Luciano Coelho", 17);
-        Leitor leitor2 = new Leitor("Abc Bolinhas", 12);
+        Leitor leitor1 = new Leitor("Luciano Coelho", 17, "1234567");
+        Leitor leitor2 = new Leitor("Abc Bolinhas", 12, "11111");
 
         // cria livros
         Livro l1 = new Livro("O contador de Histórias", "Memórias de vida e música", "Dave Grohl", "Editora1", "Biografia", 2021, "Dura", 300);
@@ -43,16 +43,16 @@ internal class Program
             Console.WriteLine("=========================================================");
             Console.WriteLine("                   MENU DA BIBLIOTECA                    ");
             Console.WriteLine("=========================================================");
-            Console.WriteLine(" 1 - Cadastrar novo Leitor (CRUD)");
-            Console.WriteLine(" 2 - Listar todos os Leitores (CRUD)");
-            Console.WriteLine(" 3 - Editar dados de um Leitor (CRUD)");
-            Console.WriteLine(" 4 - Excluir um Leitor (CRUD)");
+            Console.WriteLine(" 1 - Cadastrar novo Leitor (CRUD)"); //feito 
+            Console.WriteLine(" 2 - Listar todos os Leitores (CRUD)"); //feito 
+            Console.WriteLine(" 3 - Editar dados de um Leitor (CRUD)"); //feito 
+            Console.WriteLine(" 4 - Excluir um Leitor (CRUD)"); //feito 
             Console.WriteLine(" 5 - Incluir um livro para um Leitor");
             Console.WriteLine(" 6 - Editar um livro específico do Leitor");
             Console.WriteLine(" 7 - Remover um livro de um Leitor (ex: perdido)");
             Console.WriteLine(" 8 - Doar um livro para outro Leitor");
-            Console.WriteLine(" 9 - Listar TODOS os Leitores e seus respectivos livros");
-            Console.WriteLine("10 - Listar um Leitor ESPECÍFICO e seus livros");
+            Console.WriteLine(" 9 - Listar TODOS os Leitores e seus respectivos livros"); //feito 
+            Console.WriteLine("10 - Listar um Leitor ESPECÍFICO e seus livros"); //feito 
             Console.WriteLine("11 - Pesquisar por um livro específico e mostrar o Leitor");
             Console.WriteLine(" 0 - Sair do Sistema");
             Console.WriteLine("=========================================================");
@@ -91,7 +91,9 @@ internal class Program
                     Leitor.ListarLivrosELeitores(Leitores);
                     Console.ReadLine();
                     break;
-
+                case "10":
+                    Leitor.ListarLeitorELivroEspecifico(Leitores);
+                    break;
                 case "0":
                     Console.WriteLine("Saindo do sistema");
                     break;

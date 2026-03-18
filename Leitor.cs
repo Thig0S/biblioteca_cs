@@ -142,4 +142,36 @@ public class Leitor
             Console.WriteLine();
         }
     }
+    public static void ListarLeitorELivroEspecifico(List<Leitor> leitores)
+    {
+        ListarLeitores(leitores);            
+
+        System.Console.Write("Digite o CPF que deseja LISTAR OS LIVROS o cadastro: ");
+        string cpf = Console.ReadLine();
+        
+        int i;
+        bool encontrouOCPF = false;
+        for(i = 0; i < leitores.Count; i++)
+        {
+            if(leitores[i].Cpf == cpf)
+            {  
+                encontrouOCPF = true;
+                break;
+            }             
+        }
+            if (encontrouOCPF)
+            {
+                System.Console.WriteLine($"O leitor: {leitores[i].Nome}, tem os seguintes livros: ");
+                foreach(Livro l in leitores[i].LivrosLeitor)
+                {
+                    System.Console.WriteLine(l.Titulo);
+                }
+            }
+            else
+            {
+                System.Console.WriteLine($"Nao foi encontrado um leitor com o CPF: {cpf}");
+            }
+       
+        Console.ReadLine();
+    }
 }
