@@ -65,7 +65,6 @@ public class Leitor
         }
     }
 
-
     public static void ListarLeitores(List<Leitor> leitores)
 
     {
@@ -144,13 +143,16 @@ public class Leitor
     }
     public static void ListarLeitorELivroEspecifico(List<Leitor> leitores)
     {
-        ListarLeitores(leitores);            
+        ListarLeitores(leitores);
+        
+        bool encontrouOCPF = false;
 
+        while (!encontrouOCPF)            
+        {
         System.Console.Write("Digite o CPF que deseja LISTAR OS LIVROS o cadastro: ");
         string cpf = Console.ReadLine();
         
         int i;
-        bool encontrouOCPF = false;
         for(i = 0; i < leitores.Count; i++)
         {
             if(leitores[i].Cpf == cpf)
@@ -169,9 +171,42 @@ public class Leitor
             }
             else
             {
-                System.Console.WriteLine($"Nao foi encontrado um leitor com o CPF: {cpf}");
+                System.Console.WriteLine($"Nao foi encontrado um leitor com o CPF: {cpf}\n");
             }
-       
+        }
         Console.ReadLine();
+    }
+
+    public static void MostarLivros(List<Leitor> leitores)
+    {
+       
+        foreach (Leitor l in leitores)
+        {
+            foreach (Livro livro in l.LivrosLeitor)
+            {
+                Console.WriteLine($" - {livro.Titulo}");
+            }
+        }
+    }
+
+    public static void PesquisaLivroAchaLeitor(List<Leitor> leitores)
+    {
+        MostarLivros(leitores);
+
+        System.Console.Write("Digite o TITULO Livro para encontrar o Leitor: ");
+        string tituloLivro = Console.ReadLine();
+
+    
+        foreach(Leitor leitor in leitores)
+        {
+            foreach (Livro livro in leitor.LivrosLeitor)
+            {
+              if(livro.Titulo == tituloLivro)
+                {
+                   System.Console.WriteLine($"O livro com o titulo {tituloLivro} pertence ao leitor: {leitor.Nome}");
+                   Console.ReadLine();
+                } 
+            }
+        }
     }
 }

@@ -34,7 +34,7 @@ internal class Program
         Leitores.Add(leitor1);
         Leitores.Add(leitor2);
         Leitores.Add(new Leitor("Joãozinho", 10));
-        Leitores.Add(new Leitor("samuelzinho", 10, "123456"));
+        Leitores.Add(new Leitor("samuelzinho", 18, "123456"));
         Leitores.Add(new Leitor("Thiago", 20, "01390011909"));
 
         while (true)
@@ -53,8 +53,8 @@ internal class Program
             Console.WriteLine(" 8 - Doar um livro para outro Leitor");
             Console.WriteLine(" 9 - Listar TODOS os Leitores e seus respectivos livros"); //feito 
             Console.WriteLine("10 - Listar um Leitor ESPECÍFICO e seus livros"); //feito 
-            Console.WriteLine("11 - Pesquisar por um livro específico e mostrar o Leitor");
-            Console.WriteLine(" 0 - Sair do Sistema");
+            Console.WriteLine("11 - Pesquisar por um livro específico e mostrar o Leitor");//feito
+            Console.WriteLine(" 0 - Sair do Sistema"); //feito
             Console.WriteLine("=========================================================");
             Console.Write("Escolha uma opção: ");
 
@@ -93,6 +93,9 @@ internal class Program
                     break;
                 case "10":
                     Leitor.ListarLeitorELivroEspecifico(Leitores);
+                    break;
+                case "11":
+                    Leitor.PesquisaLivroAchaLeitor(Leitores);
                     break;
                 case "0":
                     Console.WriteLine("Saindo do sistema");
