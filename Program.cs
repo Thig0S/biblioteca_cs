@@ -82,9 +82,21 @@ internal class Program
                     List<Leitor> removidoLeitor = Leitor.RemoverLeitor(Leitores);
                     Leitores = removidoLeitor;
                     break;
+                case "5":
+                Livro livroNovo = CriarNovoLivro();
+                // preciso pegar o leitor especifico para mandar o livro 
+                break;
+                    
+                case "9":
+                    Leitor.ListarLivrosELeitores(Leitores);
+                    Console.ReadLine();
+                    break;
 
                 case "0":
                     Console.WriteLine("Saindo do sistema");
+                    break;
+                default:
+                    System.Console.WriteLine("Digite uma opcao VALIDA!");
                     break;
             }
         }
@@ -92,5 +104,34 @@ internal class Program
     private static void Main(string[] args)
     {
         _ = new Program();
+    }
+
+    public Livro CriarNovoLivro()
+    {
+        System.Console.WriteLine("Digite o titulo do Livro: ");
+        string tituloL = Console.ReadLine();
+        
+        System.Console.WriteLine("Digite o subTitulo do Livro: ");
+        string subTituloL = Console.ReadLine();
+
+        System.Console.WriteLine("Digite o escritor do Livro: ");
+        string escritorL = Console.ReadLine();
+
+        System.Console.WriteLine("Digite o escritor do Livro: ");
+        string editoraL = Console.ReadLine();
+
+        System.Console.WriteLine("Digite o genero do Livro: ");
+        string generoL = Console.ReadLine();
+
+        System.Console.WriteLine("Digite o ano de Publicacao do Livro: ");
+        int anoPublicacaoL = Convert.ToInt32(Console.ReadLine());
+
+        System.Console.WriteLine("Digite o tipo de capa do Livro: ");
+        string tipoDaCapaL = Console.ReadLine();
+
+        System.Console.WriteLine("Digite o ano de Publicacao do Livro: ");
+        int numeroDePaginasL = Convert.ToInt32(Console.ReadLine());
+
+        return new Livro(tituloL, subTituloL, escritorL, editoraL, generoL, anoPublicacaoL, tipoDaCapaL, numeroDePaginasL);
     }
 }

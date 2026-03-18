@@ -125,4 +125,21 @@ public class Leitor
         }
         return leitores;
     }
+
+    public static void ListarLivrosELeitores(List<Leitor> leitores)
+    {
+        foreach (Leitor l in leitores)
+        {
+            Console.WriteLine($"NOME: {l.Nome}, IDADE: {l.Idade}, CPF: {l.Cpf}");
+
+            Console.WriteLine("Livros:");
+
+            foreach (Livro livro in l.LivrosLeitor)
+            {
+                Console.WriteLine($" - {livro.Titulo}");
+            }
+
+            Console.WriteLine();
+        }
+    }
 }
