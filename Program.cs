@@ -1,6 +1,7 @@
 ﻿namespace Biblioteca2;
 internal class Program
-{
+{   
+    List<Livro> livrosLista = new List<Livro>();
     List<Leitor> Leitores = new List<Leitor>();
     Program()
     {
@@ -20,6 +21,12 @@ internal class Program
         l4.Titulo = "O Senhor dos Anéis";
         l4.Escritor = "J.R.R. Tolkien";
         l4.AnoPublicacao = 1954;
+
+        //add os livros a uma lista
+        livrosLista.Add(l1);
+        livrosLista.Add(l2);
+        livrosLista.Add(l3);
+        livrosLista.Add(l4);
 
         // adiciona livros aos leitores
         leitor1.AdicionarLivro(l1);
@@ -54,6 +61,8 @@ internal class Program
             Console.WriteLine(" 9 - Listar TODOS os Leitores e seus respectivos livros"); //feito 
             Console.WriteLine("10 - Listar um Leitor ESPECÍFICO e seus livros"); //feito 
             Console.WriteLine("11 - Pesquisar por um livro específico e mostrar o Leitor");//feito
+            Console.WriteLine("12 - Adicionar Livro NOVO");//feito
+            Console.WriteLine("14 - Listar todos os livros");//feito
             Console.WriteLine(" 0 - Sair do Sistema"); //feito
             Console.WriteLine("=========================================================");
             Console.Write("Escolha uma opção: ");
@@ -101,6 +110,12 @@ internal class Program
                 case "11":
                     Leitor.PesquisaLivroAchaLeitor(Leitores);
                     break;
+                case "12":
+                   livrosLista.Add(CriarNovoLivro());
+                   break;
+                case "14":
+                    ListarLivros(livrosLista);
+                    break;
                 case "0":
                     Console.WriteLine("Saindo do sistema");
                     break;
@@ -126,7 +141,7 @@ internal class Program
         System.Console.WriteLine("Digite o escritor do Livro: ");
         string escritorL = Console.ReadLine();
 
-        System.Console.WriteLine("Digite o escritor do Livro: ");
+        System.Console.WriteLine("Digite o editora do Livro: ");
         string editoraL = Console.ReadLine();
 
         System.Console.WriteLine("Digite o genero do Livro: ");
@@ -142,5 +157,13 @@ internal class Program
         int numeroDePaginasL = Convert.ToInt32(Console.ReadLine());
 
         return new Livro(tituloL, subTituloL, escritorL, editoraL, generoL, anoPublicacaoL, tipoDaCapaL, numeroDePaginasL);
+    }
+    public void ListarLivros(List<Livro> livros)
+    {
+        foreach(Livro componenteLivro in livros)
+        {
+            System.Console.WriteLine($"Titulo: {componenteLivro.Titulo}, subtitulo: {componenteLivro.SubTitulo}, \nescritor: {componenteLivro.Escritor}, genero: {componenteLivro.Genero}, ano publicado: {componenteLivro.AnoPublicacao}, numero de paginas: {componenteLivro.NumeroDePaginas}\n");
+        }
+        Console.ReadLine();
     }
 }
