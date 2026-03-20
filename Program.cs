@@ -1,6 +1,7 @@
 ﻿namespace Biblioteca2;
 internal class Program
 {   
+    //Thiago Kovalski e Samuel Braz
     List<Livro> livrosLista = new List<Livro>();
     List<Leitor> Leitores = new List<Leitor>();
     Program()
