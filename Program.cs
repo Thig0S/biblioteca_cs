@@ -42,8 +42,9 @@ internal class Program
         Leitores.Add(leitor1);
         Leitores.Add(leitor2);
         Leitores.Add(new Leitor("Joãozinho", 10));
-        Leitores.Add(new Leitor("samuelzinho", 18, "123456"));
-        Leitores.Add(new Leitor("Thiago", 20, "01390011909"));
+
+
+        bool usuarioDesejaSair = false;
 
         while (true)
         {
@@ -119,11 +120,14 @@ internal class Program
                     break;
                 case "0":
                     Console.WriteLine("Saindo do sistema");
+                    usuarioDesejaSair = true;
                     break;
                 default:
                     System.Console.WriteLine("Digite uma opcao VALIDA!");
                     break;
             }
+            if (usuarioDesejaSair)
+            break;
         }
     }
     private static void Main(string[] args)
