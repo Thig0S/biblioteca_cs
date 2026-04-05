@@ -1,21 +1,19 @@
 ﻿namespace Biblioteca2;
+
 internal class Program
-{   
+{
     //Thiago Kovalski e Samuel Braz
     List<Livro> livrosLista = new List<Livro>();
     List<Leitor> Leitores = new List<Leitor>();
     Program()
     {
         // cria leitores
-        Leitor leitor1 = new Leitor("Luciano Coelho", 17, "1234567");
-        Leitor leitor2 = new Leitor("Abc Bolinhas", 12, "11111");
-
         // cria livros
         Livro l1 = new Livro("O contador de Histórias", "Memórias de vida e música", "Dave Grohl", "Editora1", "Biografia", 2021, "Dura", 300);
 
         Livro l2 = new Livro("O guia do Mochileiro das Galáxias", "Não entre em pânico", "Douglas Adams", "Editora2", "Ficção Científica", 1979, "Dura", 200);
 
-        Livro l3 = new Livro("Memórias de um legionário", anoPublicacao:2021);
+        Livro l3 = new Livro("Memórias de um legionário", anoPublicacao: 2021);
         l3.Escritor = "Dado Villa-Lobos";
 
         Livro l4 = new Livro();
@@ -30,25 +28,25 @@ internal class Program
         livrosLista.Add(l4);
 
         // adiciona livros aos leitores
-        leitor1.AdicionarLivro(l1);
-        leitor1.AdicionarLivro(l2);
-        leitor1.AdicionarLivro(l3);
-        leitor2.AdicionarLivro(l4);
+        // leitor1.AdicionarLivro(l1);
+        // leitor1.AdicionarLivro(l2);
+        // leitor1.AdicionarLivro(l3);
+        // leitor2.AdicionarLivro(l4);
 
-        // não temos a necessidade da variável de instancia para poder criar e adicionar um livro, objeto
-        leitor2.AdicionarLivro( new Livro("Cdf", anoPublicacao:2024) );
+        // // não temos a necessidade da variável de instancia para poder criar e adicionar um livro, objeto
+        // leitor2.AdicionarLivro( new Livro("Cdf", anoPublicacao:2024) );
 
-        // adiciona leitores a lista de leitores
-        Leitores.Add(leitor1);
-        Leitores.Add(leitor2);
-        Leitores.Add(new Leitor("Joãozinho", 10));
+        // // adiciona leitores a lista de leitores
+        // Leitores.Add(leitor1);
+        // Leitores.Add(leitor2);
+        // Leitores.Add(new Leitor("Joãozinho", 10));
 
 
         bool usuarioDesejaSair = false;
 
         while (true)
         {
-            Console.Clear();
+            // Console.Clear();
             Console.WriteLine("=========================================================");
             Console.WriteLine("                   MENU DA BIBLIOTECA                    ");
             Console.WriteLine("=========================================================");
@@ -70,14 +68,14 @@ internal class Program
             Console.Write("Escolha uma opção: ");
 
             string opcao = Console.ReadLine();
-            Console.WriteLine(); 
+            Console.WriteLine();
 
             switch (opcao)
             {
                 case "1":
                     Leitor novoLeitor = Leitor.CadastroLeitor(Leitores);
                     Leitores.Add(novoLeitor);
-                    break;               
+                    break;
                 case "2":
                     Leitor.ListarLeitores(Leitores);
                     Console.ReadLine();
@@ -98,10 +96,10 @@ internal class Program
                     break;
                 case "7":
                     Leitor.RemoverLivroLeitor(Leitores);
-                    break;       
+                    break;
                 case "8":
-                    Leitor.DoarLivroLeitor(Leitores);    
-                    break; 
+                    Leitor.DoarLivroLeitor(Leitores);
+                    break;
                 case "9":
                     Leitor.ListarLivrosELeitores(Leitores);
                     Console.ReadLine();
@@ -113,8 +111,8 @@ internal class Program
                     Leitor.PesquisaLivroAchaLeitor(Leitores);
                     break;
                 case "12":
-                   livrosLista.Add(CriarNovoLivro());
-                   break;
+                    livrosLista.Add(CriarNovoLivro());
+                    break;
                 case "14":
                     ListarLivros(livrosLista);
                     break;
@@ -127,7 +125,7 @@ internal class Program
                     break;
             }
             if (usuarioDesejaSair)
-            break;
+                break;
         }
     }
     private static void Main(string[] args)
@@ -139,7 +137,7 @@ internal class Program
     {
         System.Console.WriteLine("Digite o titulo do Livro: ");
         string tituloL = Console.ReadLine();
-        
+
         System.Console.WriteLine("Digite o subTitulo do Livro: ");
         string subTituloL = Console.ReadLine();
 
@@ -165,7 +163,7 @@ internal class Program
     }
     public void ListarLivros(List<Livro> livros)
     {
-        foreach(Livro componenteLivro in livros)
+        foreach (Livro componenteLivro in livros)
         {
             System.Console.WriteLine($"Titulo: {componenteLivro.Titulo}, subtitulo: {componenteLivro.SubTitulo}, \nescritor: {componenteLivro.Escritor}, genero: {componenteLivro.Genero}, ano publicado: {componenteLivro.AnoPublicacao}, numero de paginas: {componenteLivro.NumeroDePaginas}\n");
         }
