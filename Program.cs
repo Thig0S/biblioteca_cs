@@ -1,48 +1,34 @@
 ﻿namespace Biblioteca2;
+
 internal class Program
-{   
+{
     //Thiago Kovalski e Samuel Braz
     List<Livro> livrosLista = new List<Livro>();
     internal static List<Leitor> Leitores = new List<Leitor>(); //deixei internal static aqui
     Program()
     {
         // cria leitores
-        Leitor leitor1 = new Leitor("Luciano Coelho", 17, "1234567");
-        Leitor leitor2 = new Leitor("Abc Bolinhas", 12, "11111");
+        Leitor leitor1 = new Leitor("Luciano Coelho", 17, "11111111111");
+        Leitor leitor2 = new Leitor("Abc Bolinhas", 12, "11111111112");
 
         // cria livros
         Livro l1 = new Livro("O contador de Histórias", "Memórias de vida e música", "Dave Grohl", "Editora1", "Biografia", 2021, "Dura", 300);
 
         Livro l2 = new Livro("O guia do Mochileiro das Galáxias", "Não entre em pânico", "Douglas Adams", "Editora2", "Ficção Científica", 1979, "Dura", 200);
 
-        Livro l3 = new Livro("Memórias de um legionário", anoPublicacao:2021);
-        l3.Escritor = "Dado Villa-Lobos";
-
-        Livro l4 = new Livro();
-        l4.Titulo = "O Senhor dos Anéis";
-        l4.Escritor = "J.R.R. Tolkien";
-        l4.AnoPublicacao = 1954;
-
         //add os livros a uma lista
         livrosLista.Add(l1);
         livrosLista.Add(l2);
-        livrosLista.Add(l3);
-        livrosLista.Add(l4);
 
         // adiciona livros aos leitores
         leitor1.AdicionarLivro(l1);
         leitor1.AdicionarLivro(l2);
-        leitor1.AdicionarLivro(l3);
-        leitor2.AdicionarLivro(l4);
 
         // não temos a necessidade da variável de instancia para poder criar e adicionar um livro, objeto
-        leitor2.AdicionarLivro( new Livro("Cdf", anoPublicacao:2024) );
 
         // adiciona leitores a lista de leitores
         Leitores.Add(leitor1);
         Leitores.Add(leitor2);
-        Leitores.Add(new Leitor("Joãozinho", 10));
-
 
         bool usuarioDesejaSair = false;
 
@@ -70,29 +56,65 @@ internal class Program
             Console.Write("Escolha uma opção: ");
 
             string opcao = Console.ReadLine();
-            Console.WriteLine(); 
+            Console.WriteLine();
 
             switch (opcao)
             {
-                  case "1":
-                    Leitor novoLeitor = CadastroLeitor();
-                    Leitores.Add(novoLeitor);
+                case "1":
+                    try
+                    {
+                        Leitor novoLeitor = CadastroLeitor();
+                        Leitores.Add(novoLeitor);
+                    }
+                    catch (Exception e)
+                    {
+                        System.Console.WriteLine(e);
+                        Enter();
+                    }
                     break;
                 case "2":
                     ListarLeitores();
                     Console.ReadLine();
                     break;
                 case "3":
-                    Leitores = AlterarLeitorCadastro();
+                    try
+                    {
+                        Leitores = AlterarLeitorCadastro();
+                    }
+                    catch (Exception e)
+                    {
+                        System.Console.WriteLine(e);
+                    }
                     break;
                 case "4":
-                    Leitores = RemoverLeitor();
+                    try
+                    {
+                        Leitores = RemoverLeitor();
+                    }
+                    catch (Exception e)
+                    {
+                        System.Console.WriteLine(e);
+                    }
                     break;
                 case "5":
-                    IncluirLivroLeitor();
+                    try
+                    {
+                        IncluirLivroLeitor();
+                    }
+                    catch (Exception e)
+                    {
+                        System.Console.WriteLine(e);
+                    }
                     break;
                 case "6":
-                    EditarLivroDeLeitor();
+                    try
+                    {
+                        EditarLivroDeLeitor();
+                    }
+                    catch (Exception e)
+                    {
+                        System.Console.WriteLine(e);
+                    }
                     break;
                 case "7":
                     RemoverLivroLeitor();
@@ -111,7 +133,14 @@ internal class Program
                     PesquisaLivroAchaLeitor();
                     break;
                 case "12":
-                    livrosLista.Add(CriarNovoLivro());
+                    try
+                    {
+                        livrosLista.Add(CriarNovoLivro());
+                    }
+                    catch (Exception e)
+                    {
+                        System.Console.WriteLine(e);
+                    }
                     break;
                 case "14":
                     ListarLivros(livrosLista);
@@ -125,7 +154,7 @@ internal class Program
                     break;
             }
             if (usuarioDesejaSair)
-            break;
+                break;
         }
     }
     private static void Main(string[] args)
@@ -137,7 +166,7 @@ internal class Program
     {
         System.Console.WriteLine("Digite o titulo do Livro: ");
         string tituloL = Console.ReadLine();
-        
+
         System.Console.WriteLine("Digite o subTitulo do Livro: ");
         string subTituloL = Console.ReadLine();
 
@@ -163,7 +192,7 @@ internal class Program
     }
     public void ListarLivros(List<Livro> livros)
     {
-        foreach(Livro componenteLivro in livros)
+        foreach (Livro componenteLivro in livros)
         {
             System.Console.WriteLine($"Titulo: {componenteLivro.Titulo}, subtitulo: {componenteLivro.SubTitulo}, \nescritor: {componenteLivro.Escritor}, genero: {componenteLivro.Genero}, ano publicado: {componenteLivro.AnoPublicacao}, numero de paginas: {componenteLivro.NumeroDePaginas}\n");
         }
@@ -175,10 +204,10 @@ internal class Program
 
 
 
-//metodos do leitor.cs para main
-//só alguns detalhes na declaracao do metodo e de leitores agora fica Leitores para pegar direto na lista
+    //metodos do leitor.cs para main
+    //só alguns detalhes na declaracao do metodo e de leitores agora fica Leitores para pegar direto na lista
 
- static Leitor CadastroLeitor()
+    static Leitor CadastroLeitor()
     {
         while (true)
         {
@@ -302,27 +331,35 @@ internal class Program
         {
             if (l.Titulo == titulo) { livro = l; break; }
         }
+        try
+        {
+            Console.Clear();
+            Console.WriteLine("EDITANDO LIVRO\n");
+            Console.Write("Novo título: ");
+            string Titulo = Console.ReadLine();
+            Console.Write("Novo subtítulo: ");
+            string SubTitulo = Console.ReadLine();
+            Console.Write("Novo escritor: ");
+            string Escritor = Console.ReadLine();
+            Console.Write("Nova editora: ");
+            string Editora = Console.ReadLine();
+            Console.Write("Novo gênero: ");
+            string Genero = Console.ReadLine();
+            Console.Write("Novo ano de publicação: ");
+            int AnoPublicacao = int.Parse(Console.ReadLine());
+            Console.Write("Novo tipo da capa: ");
+            string TipoDaCapa = Console.ReadLine();
+            Console.Write("Novo número de páginas: ");
+            int NumeroDePaginas = int.Parse(Console.ReadLine());
 
-        Console.Clear();
-        Console.WriteLine("EDITANDO LIVRO\n");
-        Console.Write("Novo título: ");
-        livro.Titulo = Console.ReadLine();
-        Console.Write("Novo subtítulo: ");
-        livro.SubTitulo = Console.ReadLine();
-        Console.Write("Novo escritor: ");
-        livro.Escritor = Console.ReadLine();
-        Console.Write("Nova editora: ");
-        livro.Editora = Console.ReadLine();
-        Console.Write("Novo gênero: ");
-        livro.Genero = Console.ReadLine();
-        Console.Write("Novo ano de publicação: ");
-        livro.AnoPublicacao = int.Parse(Console.ReadLine());
-        Console.Write("Novo tipo da capa: ");
-        livro.TipoDaCapa = Console.ReadLine();
-        Console.Write("Novo número de páginas: ");
-        livro.NumeroDePaginas = int.Parse(Console.ReadLine());
-        Console.WriteLine("\nLivro editado com sucesso!");
-        Console.ReadLine();
+            Livro.ModificarLivro(livro, Titulo, SubTitulo, Escritor, Editora, Genero, AnoPublicacao, TipoDaCapa, NumeroDePaginas);
+            Console.WriteLine("\nLivro editado com sucesso!");
+            Console.ReadLine();
+        }
+        catch (Exception e)
+        {
+            System.Console.WriteLine(e);
+        }
     }
 
     static void RemoverLivroLeitor()
@@ -464,5 +501,9 @@ internal class Program
             }
         }
     }
-
+    static void Enter()
+    {
+        System.Console.WriteLine("Pressione ENTER para Continuar...");
+        Console.ReadLine();
+    }
 }

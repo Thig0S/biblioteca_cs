@@ -3,9 +3,22 @@ namespace Biblioteca2;
 internal class Leitor //deixei internal
 {
     //aqui ajeitei um pouco os atributos pra nao ter idade negativa e cpf repetido
-    public string Nome {get; set;}
-    private byte _idade;
-    internal byte Idade
+    private string _nome = "";
+    public string Nome
+    {
+        get { return _nome; }
+        private set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new Exception("Nome não pode ser vazio!");
+            }
+
+            _nome = value.Trim();
+        }
+    }
+    private int _idade;
+    internal int Idade
     {
         get => _idade;
         set
@@ -27,6 +40,8 @@ internal class Leitor //deixei internal
                 throw new Exception("CPF não pode ser vazio!");
             if (Program.Leitores.Any(l => l.Cpf == value))
                 throw new Exception("CPF já cadastrado!");
+            if (value.Length != 11)
+                throw new Exception("CPF deve conter 11 digitos");
             _cpf = value;
         }
     }
@@ -35,14 +50,8 @@ internal class Leitor //deixei internal
     //construtor
     public Leitor()
     {
-        
-        
-    }
-    public Leitor(string nome, byte idade)
-    {
-        Nome = nome;
-        Idade = idade;
-        
+
+
     }
 
     //construtor 2 + cpf
@@ -52,7 +61,7 @@ internal class Leitor //deixei internal
         Idade = idade;
         Cpf = cpf;
     }
-    
+
     internal void AdicionarLivro(Livro livro)
     {
         LivrosLeitor.Add(livro);
