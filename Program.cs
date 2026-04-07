@@ -1,6 +1,6 @@
 ﻿namespace Biblioteca2;
 
-internal class Program
+class Program
 {
     //Thiago Kovalski e Samuel Braz
     List<Livro> livrosLista = new List<Livro>();
@@ -141,6 +141,7 @@ internal class Program
                     {
                         System.Console.WriteLine(e);
                     }
+                    Console.ReadLine();
                     break;
                 case "14":
                     ListarLivros(livrosLista);
@@ -252,7 +253,7 @@ internal class Program
 
         Console.WriteLine($"Altera o NOME do leitor: {Leitores[i].Nome}");
         Console.Write("Novo nome: ");
-        string novoNome = Console.ReadLine();
+        string? novoNome = Console.ReadLine();
 
         Console.WriteLine($"Altera a IDADE do leitor: {Leitores[i].Idade}");
         Console.Write("Nova idade: ");
